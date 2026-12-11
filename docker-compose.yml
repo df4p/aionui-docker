@@ -1,0 +1,42 @@
+services:
+  init-dirs:
+    image: alpine
+    command:
+      - sh
+      - -c
+      - mkdir -p /opt/volumes/aion /opt/shared && chown -R 1000:1000 /opt/volumes/aion /opt/shared && chmod -R 775 /opt/volumes/aion /opt/shared && echo "aion-mount-probe $(date -u +%FT%TZ)" > /opt/volumes/aion/.mount-probe
+    volumes:
+      - /opt/volumes:/opt/volumes
+      - /opt/shared:/opt/shared
+    restart: "no"
+
+  aionui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aionui-web:v2.1.47-final
+    restart: unless-stopped
+    expose:
+      - "3000"
+    volumes:
+      - /opt/volumes/aion:/data
+      - /opt/shared/workspaces:/opt/shared/workspaces:rw
+    environment:
+      - TZ=America/Sao_Paulo
+    networks:
+      - default
+      - dokploy-network
+    depends_on:
+      - init-dirs
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -sf http://127.0.0.1:3000/ > /dev/null || exit 1
+      interval: 20s
+      timeout: 10s
+      retries: 12
+      start_period: 120s
+
+networks:
+  dokploy-network:
+    external: true
