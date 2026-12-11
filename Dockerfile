@@ -16,4 +16,4 @@ RUN ARCH="x86_64"; if [ "$TARGETARCH" = "arm64" ]; then ARCH="arm64"; fi \
   && chmod +x /opt/aionui-web/aionui-web \
   && rm -f /tmp/$TARBALL*
 EXPOSE 3000
-CMD ["/opt/aionui-web/aionui-web", "start", "--port", "3000", "--data-dir", "/data"]
+CMD ["/opt/aionui-web/aionui-web", "start", "--remote", "--port", "3000", "--data-dir", "/data"]
