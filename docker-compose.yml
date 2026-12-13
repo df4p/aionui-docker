@@ -23,6 +23,8 @@ services:
       - /opt/shared/workspaces:/opt/shared/workspaces:rw
     environment:
       - TZ=America/Sao_Paulo
+      - HUB_DF4P_MCP_URL=${HUB_DF4P_MCP_URL}
+      - HUB_DF4P_MCP_TOKEN=${HUB_DF4P_MCP_TOKEN}
     networks:
       - default
       - dokploy-network
